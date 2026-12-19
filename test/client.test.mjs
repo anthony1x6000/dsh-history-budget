@@ -154,7 +154,7 @@ describe('apply', () => {
     assert.equal(service.calls[0].args[1], signal)
     assert.equal(service.calls[1].args[0].beforeSeq, 10)
     assert.equal(service.calls[1].args[0].maxMessages, 50)
-    assert.equal(service.cleanups.length, 1)
+    assert.equal(ctx.cleanups.length, 1)
   })
 
   it('keeps the caller context and returns a fresh function on each access', () => {
@@ -198,11 +198,12 @@ describe('apply', () => {
     const ctx = makeCtx(service)
     client.apply(ctx)
     delete service.follow
-    const foreign = { get() { return () => 'foreign' } }
-    Object.defineProperty(service, 'page', { configurable: true, enumerable: true, get: foreign.get })
+    const foreignGet = () => 'foreign'
+    Object.defineProperty(service, 'page', { configurable: true, enumerable: true, get: foreignGet })
+    const foreignDescriptor = Object.getOwnPropertyDescriptor(service, 'page')
     ctx.cleanups[0]()
     assert.equal(Object.hasOwn(service, 'follow'), false)
-    assert.deepEqual(Object.getOwnPropertyDescriptor(service, 'page'), foreign)
+    assert.deepEqual(Object.getOwnPropertyDescriptor(service, 'page'), foreignDescriptor)
   })
 
   it('is a no-op for a missing or non-accessor method', () => {
