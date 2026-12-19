@@ -71,11 +71,15 @@ describe('budgetRequest', () => {
       { address: { kind: 'session', sessionId: 'abc' } },
       { maxMessages: 50, turnWindow: { minMessages: 50, minTurns: 2 } },
       { maxMessages: 12 },
-      { maxMessages: 500 },
     ]
     for (const request of cases) {
       assert.equal(client.budgetRequest(request), request, JSON.stringify(request))
     }
+  })
+
+  it('clamps a plain 500-message request without a turn window', () => {
+    const request = { maxMessages: 500 }
+    assert.deepEqual(client.budgetRequest(request), { maxMessages: 50 })
   })
 
   it('does not mask invalid budgets or invalid turn windows', () => {
