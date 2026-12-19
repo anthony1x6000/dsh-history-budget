@@ -36,8 +36,10 @@ bundle row appears as `history-budget` under `dsh-history-budget`.
 
 - The initial window is 50 messages, so older content needs **Load earlier**
   when the Host reports more history.
-- Only the Web client is wrapped. Server paging, reconnect, and gap-repair
-  requests still use Host pagination rules.
+- Only the Web client is wrapped. The Host still validates and paginates every
+  page; server-side paging rules and stored conversation history are unchanged.
+- Web reconnect and gap-repair page requests started by the browser also go
+  through the wrapped namespace, so they use the 50-message budget too.
 - The client asks for fewer messages; it does not delete or change stored
   conversation history or model context.
 - Turn jumps (requests with `turnWindow.minMessages` above 50) are unchanged.
