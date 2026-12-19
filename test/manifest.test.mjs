@@ -73,5 +73,6 @@ describe('bundle manifest', () => {
     assert.match(readme, /turn jump/i)
     assert.match(readme, /Limitations/i)
     assert.match(readme, /dsh-history-budget/)
+    assert.match(readme, /reconnect/i)
   })
 })
