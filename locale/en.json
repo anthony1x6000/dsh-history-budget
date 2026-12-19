@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "History page budget",
+    "description": "Caps each Web history page at 50 messages so huge threads open and load earlier faster. The newest messages stay visible, older history stays reachable with Load earlier, and turn jumps keep their larger page budget."
+  }
+}
